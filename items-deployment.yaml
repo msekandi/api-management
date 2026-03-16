@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: items-api
+  labels:
+    app: items-api
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: items-api
+
+  template:
+    metadata:
+      labels:
+        app: items-api
+
+    spec:
+      containers:
+      - name: items-api
+        image: 022499006833.dkr.ecr.us-east-1.amazonaws.com/items-api:latest
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 8080
+
+        env:
+        - name: TABLE_NAME
+          value: api-lab-items-dev
+        - name: AWS_REGION
+          value: us-east-1
+        - name: AWS_DEFAULT_REGION
+          value: us-east-1
+
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "300m"
+            memory: "256Mi"
